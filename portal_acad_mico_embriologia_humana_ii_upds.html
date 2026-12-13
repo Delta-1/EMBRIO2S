@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embriología Humana II — Portafolio Académico | UPDS</title>
+  <meta name="description" content="Archivo Académico Digital de Embriología Humana II - Universidad Privada Domingo Savio (UPDS), Sede Cobija. Docente: Dra. Katherine Aliaga." />
+
+  <!-- Tipografia Editorial & Geométrica (Plus Jakarta Sans + Newsreader) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- QRCode.js CDN para geração instantânea de QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            slateDeep: '#0F1115',
+            graphite: '#161920',
+            ink: '#141518',
+            mutedLight: '#5C606A',
+            mutedDark: '#9499A6',
+            hairlineLight: '#E5E3DD',
+            hairlineDark: '#262A34',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Refinamentos editoriais e controle de barra de rolagem */
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Animação sutil de carregamento */
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .animate-pulse-line {
+      animation: pulseLine 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Ocultar scrollbar nas abas móveis mantendo scroll funcional */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Estilos específicos para impressão do QR Code */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #qr-printable-area, #qr-printable-area * {
+        visibility: visible;
+      }
+      #qr-printable-area {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #FFFFFF !important;
+        color: #141518 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-ink dark:bg-slateDeep dark:text-[#F2F3F5] transition-colors duration-200 selection:bg-ink selection:text-white dark:selection:bg-white dark:selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- CABEÇALHO INSTITUCIONAL FIXO (ESTILO VITRINE EDITORIAL LOOP)          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-alabaster/90 dark:bg-slateDeep/90 backdrop-blur-md border-b border-hairlineLight dark:border-hairlineDark">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Identidade / Marca Acadêmica -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg border border-hairlineLight dark:border-hairlineDark bg-white dark:bg-graphite flex items-center justify-center shrink-0">
+          <!-- Ícone geométrico minimalista -->
+          <svg class="w-4 h-4 text-ink dark:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a9 9 0 0 1 0 18" stroke-dasharray="2 2" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold tracking-[0.14em] uppercase text-ink dark:text-white">UPDS · MEDICINA</span>
+            <span class="hidden sm:inline-block text-xs text-mutedLight dark:text-mutedDark">/</span>
+            <span class="hidden sm:inline-block text-xs text-mutedLight dark:text-mutedDark truncate">Cobija, Pando — Bolivia</span>
+          </div>
+          <p class="text-[11px] text-mutedLight dark:text-mutedDark truncate">Embriología Humana II · Gestión 2026</p>
+        </div>
+      </div>
+
+      <!-- Ações Rápidas (QR Code + Tema) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-open-qr"
+          type="button"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 transition-colors"
+          title="Generar código QR para acceso rápido"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2M19 14h2" />
+          </svg>
+          <span>Compartir / QR</span>
+        </button>
+
+        <button
+          id="btn-toggle-theme"
+          type="button"
+          aria-label="Alternar tema claro u oscuro"
+          class="w-9 h-9 rounded-lg inline-flex items-center justify-center bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 transition-colors"
+        >
+          <!-- Ícone Sol (visível no modo escuro) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <!-- Ícone Lua (visível no modo claro) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO EDITORIAL PRINCIPAL (HERO + FICHA DOCENTE)                      -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20">
+    
+    <section class="border-b border-hairlineLight dark:border-hairlineDark pb-8 sm:pb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark text-[11px] font-medium tracking-wider uppercase text-mutedLight dark:text-mutedDark mb-4">
+            <span>Facultad de Ciencias de la Salud</span>
+            <span>·</span>
+            <span>Archivo Académico</span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-tight leading-[1.14] text-ink dark:text-white">
+            Embriología Humana II
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-mutedLight dark:text-mutedDark leading-relaxed">
+            Repositorio estructurado de producción científica, revisión bibliográfica y análisis clínico sobre el desarrollo embriológico del sistema tegumentario y sus alteraciones congénitas.
+          </p>
+        </div>
+
+        <!-- Cartão de Metadados da Disciplina / Docente -->
+        <div class="bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark rounded-xl p-4 sm:p-5 shrink-0 lg:min-w-[290px]">
+          <div class="flex items-center justify-between border-b border-hairlineLight dark:border-hairlineDark pb-3 mb-3">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-mutedLight dark:text-mutedDark">Cátedra & Evaluación</span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink dark:text-white">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+              2026
+            </span>
+          </div>
+          <dl class="space-y-2 text-xs">
+            <div class="flex justify-between gap-4">
+              <dt class="text-mutedLight dark:text-mutedDark">Docente:</dt>
+              <dd class="font-semibold text-ink dark:text-white text-right">Dra. Katherine Aliaga</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-mutedLight dark:text-mutedDark">Sede:</dt>
+              <dd class="font-medium text-ink dark:text-white text-right">Cobija — Pando, Bolivia</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-mutedLight dark:text-mutedDark">Colecciones:</dt>
+              <dd class="font-medium text-ink dark:text-white text-right">03 Carpetas · 06 Archivos</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Barra de Navegação / Filtro de Pastas -->
+      <div class="mt-8 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar pt-1">
+        <nav aria-label="Filtrar colecciones" class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark">
+          <button type="button" data-filter="all" class="filter-tab active px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            Todos (3)
+          </button>
+          <button type="button" data-filter="investigacion" class="filter-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            01 · Investigación
+          </button>
+          <button type="button" data-filter="monografia" class="filter-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            02 · Monografía
+          </button>
+          <button type="button" data-filter="caso-clinico" class="filter-tab px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            03 · Caso Clínico
+          </button>
+        </nav>
+
+        <span class="hidden md:inline-block text-xs text-mutedLight dark:text-mutedDark">
+          Seleccione un módulo para abrir el visor de diapositivas e informe
+        </span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VITRINE DAS 3 PASTAS / COLEÇÕES ACADÊMICAS                            -->
+    <!-- ===================================================================== -->
+    <section aria-label="Colecciones académicas" class="mt-8 sm:mt-10">
+      <div id="collections-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinamicamente via JS para sincronizar com IDs customizáveis -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ MINIMALISTA COM ACESSO DISCRETO À CONFIGURAÇÃO DE IDs          -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-hairlineLight dark:border-hairlineDark bg-white/50 dark:bg-graphite/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedLight dark:text-mutedDark">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+        <span class="font-medium text-ink dark:text-white">UPDS · Carrera de Medicina</span>
+        <span>·</span>
+        <span>Embriología Humana II</span>
+        <span>·</span>
+        <span>Cobija, Pando, Bolivia</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span>Archivo Académico 2026</span>
+        <button
+          id="btn-open-settings"
+          type="button"
+          class="p-2 rounded-lg border border-transparent hover:border-hairlineLight dark:hover:border-hairlineDark hover:text-ink dark:hover:text-white transition-colors"
+          title="Configurar IDs de Google Drive"
+          aria-label="Configurar IDs de Google Drive"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- WORKSPACE DE LEITURA E APRESENTAÇÃO INTEGRADO (MODAL FULL-SCREEN)      -->
+  <!-- ===================================================================== -->
+  <div
+    id="workspace-modal"
+    class="fixed inset-0 z-50 hidden bg-alabaster dark:bg-slateDeep flex flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ws-title"
+  >
+    <!-- Barra Superior do Workspace -->
+    <div class="border-b border-hairlineLight dark:border-hairlineDark bg-white dark:bg-graphite px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="btn-close-workspace"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-hairlineLight dark:border-hairlineDark hover:bg-alabaster dark:hover:bg-slateDeep transition-colors shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>Volver</span>
+        </button>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="ws-badge" class="text-[10px] font-semibold uppercase tracking-widest text-mutedLight dark:text-mutedDark">
+              COLECCIÓN 01
+            </span>
+            <span class="text-xs text-mutedLight dark:text-mutedDark hidden sm:inline">·</span>
+            <span id="ws-date" class="text-[11px] text-mutedLight dark:text-mutedDark hidden sm:inline">16/10/2026</span>
+          </div>
+          <h2 id="ws-title" class="text-sm sm:text-base font-semibold text-ink dark:text-white truncate">
+            Título del Trabajo
+          </h2>
+        </div>
+      </div>
+
+      <!-- Abas de Alternância: Slides | Documento | Síntese Executiva -->
+      <div class="hidden md:flex items-center p-1 rounded-xl bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark shrink-0">
+        <button type="button" data-ws-tab="slides" class="ws-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors">
+          Presentación (Slides)
+        </button>
+        <button type="button" data-ws-tab="document" class="ws-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors">
+          Documento (Informe)
+        </button>
+        <button type="button" data-ws-tab="summary" class="ws-tab px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors">
+          Síntesis Ejecutiva
+        </button>
+      </div>
+
+      <!-- Ações do Arquivo Atual -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          id="ws-btn-download"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 transition-colors"
+          title="Descargar archivo original"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          <span>Descargar</span>
+        </a>
+        <a
+          id="ws-btn-external"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-ink text-white dark:bg-white dark:text-ink hover:opacity-90 transition-opacity"
+          title="Abrir en Google Drive"
+        >
+          <span>Drive</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navegação Mobile entre Modos de Visualização -->
+    <div class="md:hidden border-b border-hairlineLight dark:border-hairlineDark bg-white dark:bg-graphite px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+      <button type="button" data-ws-tab="slides" class="ws-tab flex-1 px-3 py-2 rounded-lg text-xs font-medium text-center whitespace-nowrap transition-colors">
+        Slides (16:9)
+      </button>
+      <button type="button" data-ws-tab="document" class="ws-tab flex-1 px-3 py-2 rounded-lg text-xs font-medium text-center whitespace-nowrap transition-colors">
+        Documento
+      </button>
+      <button type="button" data-ws-tab="summary" class="ws-tab flex-1 px-3 py-2 rounded-lg text-xs font-medium text-center whitespace-nowrap transition-colors">
+        Síntesis Rápida
+      </button>
+    </div>
+
+    <!-- Área Principal do Visualizador -->
+    <div class="flex-1 overflow-y-auto relative">
+
+      <!-- MODO 1: APRESENTAÇÃO (SLIDES) — PALCO 16:9 CUSTOMIZADO -->
+      <div id="view-slides" class="h-full flex flex-col justify-between p-3 sm:p-6 max-w-6xl mx-auto">
+        <!-- Barra de Controle do Palco -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 text-xs text-mutedLight dark:text-mutedDark">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-ink dark:bg-white"></span>
+            <span class="font-medium text-ink dark:text-white">Modo Presentación</span>
+            <span class="hidden sm:inline">· Formato panorámico 16:9</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="inline-flex items-center rounded-lg border border-hairlineLight dark:border-hairlineDark bg-white dark:bg-graphite p-0.5">
+              <button type="button" id="btn-zoom-out" class="px-2.5 py-1 hover:text-ink dark:hover:text-white transition-colors" title="Reducir escala">−</button>
+              <span id="zoom-level-label" class="px-2 text-[11px] font-medium text-ink dark:text-white">100%</span>
+              <button type="button" id="btn-zoom-in" class="px-2.5 py-1 hover:text-ink dark:hover:text-white transition-colors" title="Aumentar escala">+</button>
+            </div>
+
+            <button
+              type="button"
+              id="btn-fullscreen-stage"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hairlineLight dark:border-hairlineDark bg-white dark:bg-graphite text-ink dark:text-white hover:border-ink/40 dark:hover:border-white/30 transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+              </svg>
+              <span>Pantalla Completa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Moldura de Palco 16:9 -->
+        <div id="slides-stage-container" class="flex-1 flex items-center justify-center min-h-[340px] sm:min-h-[460px]">
+          <div id="slides-frame-wrapper" class="w-full h-full max-h-[74vh] aspect-video bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark rounded-xl overflow-hidden relative transition-transform duration-200 origin-center">
+            <!-- Estado de Carregamento -->
+            <div id="slides-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-white dark:bg-graphite z-10 p-6 text-center">
+              <div class="w-8 h-8 rounded-full border-2 border-hairlineLight dark:border-hairlineDark border-t-ink dark:border-t-white animate-spin mb-3"></div>
+              <p class="text-xs font-medium text-ink dark:text-white">Cargando presentación desde Google Drive...</p>
+              <p class="text-[11px] text-mutedLight dark:text-mutedDark mt-1">Si tarda demasiado, utilice el botón superior "Drive" para abrir directamente.</p>
+            </div>
+            <iframe
+              id="iframe-slides"
+              title="Visor de Presentación"
+              class="w-full h-full border-0"
+              allow="autoplay; fullscreen"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Rodapé do Palco -->
+        <div class="pt-3 flex items-center justify-between text-[11px] text-mutedLight dark:text-mutedDark">
+          <span id="ws-slides-authors" class="truncate">Autores</span>
+          <span class="shrink-0">UPDS · Embriología Humana II</span>
+        </div>
+      </div>
+
+      <!-- MODO 2: DOCUMENTO (INFORME) — FOLHA EDITORIAL A4 -->
+      <div id="view-document" class="hidden min-h-full py-4 sm:py-8 px-3 sm:px-6">
+        <div class="max-w-4xl mx-auto bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark rounded-xl overflow-hidden">
+          <!-- Cabeçalho da Folha Editorial -->
+          <div class="px-5 sm:px-8 py-5 border-b border-hairlineLight dark:border-hairlineDark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-mutedLight dark:text-mutedDark">
+                <span id="doc-format-badge" class="px-2 py-0.5 rounded border border-hairlineLight dark:border-hairlineDark font-semibold text-ink dark:text-white">PDF</span>
+                <span>Documento Académico Completo</span>
+              </div>
+              <h3 id="doc-sheet-title" class="font-serif text-lg sm:text-xl text-ink dark:text-white mt-1.5">
+                Título del Documento
+              </h3>
+              <p id="doc-sheet-authors" class="text-xs text-mutedLight dark:text-mutedDark mt-1">
+                Autores
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <a
+                id="doc-sheet-download"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                <span>Descargar Archivo</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Container do Iframe Vertical A4 -->
+          <div class="relative w-full h-[74vh] sm:h-[82vh] bg-alabaster/60 dark:bg-slateDeep/60">
+            <div id="doc-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-white dark:bg-graphite z-10 p-6 text-center">
+              <div class="w-8 h-8 rounded-full border-2 border-hairlineLight dark:border-hairlineDark border-t-ink dark:border-t-white animate-spin mb-3"></div>
+              <p class="text-xs font-medium text-ink dark:text-white">Preparando vista previa del documento...</p>
+              <p class="text-[11px] text-mutedLight dark:text-mutedDark mt-1">Renderizando documento académico desde Google Drive.</p>
+            </div>
+            <iframe
+              id="iframe-document"
+              title="Visor de Documento Académico"
+              class="w-full h-full border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODO 3: SÍNTESE EXECUTIVA NATIVA (LEITURA ULTRA-RÁPIDA NO CELULAR) -->
+      <div id="view-summary" class="hidden py-6 sm:py-10 px-4 sm:px-6">
+        <article class="max-w-3xl mx-auto bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark rounded-xl p-6 sm:p-10">
+          <div class="border-b border-hairlineLight dark:border-hairlineDark pb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-mutedLight dark:text-mutedDark mb-3">
+              <span id="sum-category" class="font-semibold uppercase tracking-widest text-ink dark:text-white">COLECCIÓN 01</span>
+              <span id="sum-date">16/10/2026</span>
+            </div>
+            <h3 id="sum-title" class="font-serif text-2xl sm:text-3xl text-ink dark:text-white leading-snug">
+              Título del Trabajo
+            </h3>
+            <p class="mt-3 text-xs text-mutedLight dark:text-mutedDark">
+              Universidad Privada Domingo Savio (UPDS) · Facultad de Ciencias de la Salud · Carrera de Medicina · Docente: Dra. Katherine Aliaga
+            </p>
+          </div>
+
+          <!-- Equipe de Autores -->
+          <div class="py-5 border-b border-hairlineLight dark:border-hairlineDark">
+            <h4 class="text-[11px] font-semibold uppercase tracking-wider text-mutedLight dark:text-mutedDark mb-2.5">
+              Autores / Equipo de Investigación
+            </h4>
+            <div id="sum-authors-list" class="flex flex-wrap gap-2">
+              <!-- Tags de autores -->
+            </div>
+          </div>
+
+          <!-- Resumo Estruturado -->
+          <div class="py-6 space-y-5">
+            <div>
+              <h4 class="text-[11px] font-semibold uppercase tracking-wider text-mutedLight dark:text-mutedDark mb-2">
+                Resumen Ejecutivo
+              </h4>
+              <p id="sum-abstract" class="text-sm sm:text-[15px] text-ink/90 dark:text-[#E2E4E9] leading-relaxed">
+                Texto del resumen.
+              </p>
+            </div>
+
+            <div>
+              <h4 class="text-[11px] font-semibold uppercase tracking-wider text-mutedLight dark:text-mutedDark mb-3">
+                Ejes Temáticos y Hallazgos Clave
+              </h4>
+              <ul id="sum-keypoints" class="space-y-2.5 text-sm text-ink/90 dark:text-[#E2E4E9]">
+                <!-- Lista de pontos-chave -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Atalhos Rápidos para os Arquivos -->
+          <div class="pt-6 border-t border-hairlineLight dark:border-hairlineDark flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onclick="switchWorkspaceTab('slides')"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-xs font-medium bg-ink text-white dark:bg-white dark:text-ink hover:opacity-90 transition-opacity"
+            >
+              <span>Ver Presentación (Slides)</span>
+            </button>
+            <button
+              type="button"
+              onclick="switchWorkspaceTab('document')"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-xs font-medium bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 transition-colors"
+            >
+              <span>Leer Documento Completo</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE COMPARTILHAMENTO E GERAÇÃO DE QR CODE                        -->
+  <!-- ===================================================================== -->
+  <div
+    id="qr-modal"
+    class="fixed inset-0 z-50 hidden bg-ink/40 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qr-modal-title"
+  >
+    <div class="bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark rounded-2xl max-w-sm w-full p-6 relative">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-mutedLight dark:text-mutedDark">Acceso Móvil Directo</span>
+          <h3 id="qr-modal-title" class="font-serif text-xl text-ink dark:text-white">Código QR del Portafolio</h3>
+        </div>
+        <button
+          id="btn-close-qr"
+          type="button"
+          class="w-8 h-8 rounded-lg border border-hairlineLight dark:border-hairlineDark flex items-center justify-center text-mutedLight hover:text-ink dark:hover:text-white transition-colors"
+          aria-label="Cerrar modal QR"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Área imprimível do QR Code -->
+      <div id="qr-printable-area" class="bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark rounded-xl p-6 flex flex-col items-center text-center">
+        <div class="bg-white p-3.5 rounded-xl border border-hairlineLight">
+          <div id="qrcode-canvas"></div>
+        </div>
+        <p class="mt-4 text-xs font-semibold text-ink dark:text-white">Embriología Humana II — UPDS</p>
+        <p class="text-[11px] text-mutedLight dark:text-mutedDark mt-0.5">Docente: Dra. Katherine Aliaga · Gestión 2026</p>
+      </div>
+
+      <!-- URL Atual e Botões de Ação -->
+      <div class="mt-4">
+        <label for="qr-url-input" class="block text-[11px] font-medium text-mutedLight dark:text-mutedDark mb-1.5">
+          Enlace público del repositorio (editable para vista previa):
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="qr-url-input"
+            type="text"
+            class="flex-1 px-3 py-2 rounded-lg text-xs bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark text-ink dark:text-white focus:outline-none focus:border-ink dark:focus:border-white"
+          />
+          <button
+            id="btn-copy-url"
+            type="button"
+            class="px-3 py-2 rounded-lg text-xs font-medium border border-hairlineLight dark:border-hairlineDark hover:bg-alabaster dark:hover:bg-slateDeep transition-colors shrink-0"
+          >
+            Copiar
+          </button>
+        </div>
+        <p id="copy-feedback" class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1.5 hidden">
+          Enlace copiado al portapapeles.
+        </p>
+      </div>
+
+      <div class="mt-5 flex gap-2">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="flex-1 py-2.5 px-4 rounded-lg text-xs font-medium bg-ink text-white dark:bg-white dark:text-ink hover:opacity-90 transition-opacity"
+        >
+          Imprimir Tarjeta QR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIGURAÇÃO DE IDs DO GOOGLE DRIVE (OPCIONAL / MANUTENÇÃO)  -->
+  <!-- ===================================================================== -->
+  <div
+    id="settings-modal"
+    class="fixed inset-0 z-50 hidden bg-ink/40 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-modal-title"
+  >
+    <div class="bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-hairlineLight dark:border-hairlineDark pb-4 mb-4">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-mutedLight dark:text-mutedDark">Administración Local</span>
+          <h3 id="settings-modal-title" class="font-serif text-xl text-ink dark:text-white">IDs de Archivos en Google Drive</h3>
+        </div>
+        <button
+          id="btn-close-settings"
+          type="button"
+          class="w-8 h-8 rounded-lg border border-hairlineLight dark:border-hairlineDark flex items-center justify-center text-mutedLight hover:text-ink dark:hover:text-white transition-colors"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-mutedLight dark:text-mutedDark mb-4 leading-relaxed">
+        Los IDs predeterminados ya están vinculados a las carpetas oficiales. Si necesitas actualizar algún enlace en este navegador, edita el identificador de Drive aquí.
+      </p>
+
+      <form id="settings-form" class="space-y-4">
+        <div id="settings-fields-container" class="space-y-4">
+          <!-- Campos gerados dinamicamente -->
+        </div>
+
+        <div class="pt-4 border-t border-hairlineLight dark:border-hairlineDark flex items-center justify-between gap-3">
+          <button
+            type="button"
+            id="btn-reset-ids"
+            class="px-3.5 py-2 rounded-lg text-xs font-medium text-mutedLight hover:text-ink dark:hover:text-white border border-hairlineLight dark:border-hairlineDark transition-colors"
+          >
+            Restaurar Originales
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-lg text-xs font-medium bg-ink text-white dark:bg-white dark:text-ink hover:opacity-90 transition-opacity"
+          >
+            Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DA APLICAÇÃO (DADOS ACADÊMICOS, VISUALIZADOR E QR CODE)        -->
+  <!-- ===================================================================== -->
+  <script>
+    // Dados oficiais das 3 pastas do Google Drive da disciplina de Embriologia Humana II
+    const DEFAULT_COLLECTIONS = [
+      {
+        id: 'investigacion',
+        number: '01',
+        folderLabel: 'INVESTIGACIÓN',
+        title: 'Sistema Tegumentario: Desarrollo Embrionario de la Piel y sus Principales Alteraciones',
+        authors: [
+          'Yargo de Souza Gadelha',
+          'Franciele Rodrigues Feitosa',
+          'Victor Henrique de Souza'
+        ],
+        date: '16/10/2026',
+        docFormat: 'PDF',
+        docDriveId: '1Bvmf1bYKc-tOMS7atVm7QN35odNEQLEB',
+        slideFormat: 'PDF',
+        slideDriveId: '10HOP6z-G59jfIiss32Ll-1TkmVCc16NF',
+        shortDescription: 'Análisis del origen embriológico dual del sistema tegumentario, estratificación epidérmica, migración de melanocitos y principales trastornos congénitos de la pigmentación y queratinización.',
+        abstract: 'Estudio embriológico integral sobre el origen dual de la piel humana a partir del ectodermo superficial (epidermis y anexos) y del mesénquima subyacente (dermis e hipodermis). Se detalla la diferenciación secuencial de las cuatro capas epidérmicas, la colonización por melanocitos derivados de la cresta neural y la fisiopatología de las principales anomalías del desarrollo cutáneo.',
+        keyPoints: [
+          'Origen dual: ectodermo superficial (epidermis) y mesénquima derivado del mesodermo lateral/dermatomos (dermis).',
+          'Desarrollo secuencial de la epidermis en cuatro estratos definitivos: basal, espinoso, granuloso y córneo.',
+          'Melanocitos de la cresta neural y trastornos de la pigmentación: Piebaldismo, Síndrome de Waardenburg, Albinismo oculocutáneo y Vitíligo.',
+          'Alteraciones de la queratinización (ictiosis) y desarrollo de anexos cutáneos: pelos, uñas, glándulas sudoríparas y glándulas mamarias (politelia, polimastia y pezón invertido).'
+        ]
+      },
+      {
+        id: 'monografia',
+        number: '02',
+        folderLabel: 'MONOGRAFÍA',
+        title: 'Desarrollo Embriológico del Sistema Tegumentario y su Función Protectora',
+        authors: [
+          'Victor Henrique de Souza',
+          'Yargo De Souza Gadelha',
+          'Laercio Rocha',
+          'Franciele Rodrigues Feitosa'
+        ],
+        date: '2026',
+        docFormat: 'DOCX',
+        docDriveId: '1aEV-TZ3BDp6ItvnMi9IaReWpNQJA52VJ',
+        slideFormat: 'PDF',
+        slideDriveId: '14wVKvN_teN7AvegodzZpNayeJssdLXiH',
+        shortDescription: 'Revisión bibliográfica exhaustiva sobre la maduración de la barrera cutánea intrauterina, vías moleculares de señalización epitelio-mesénquima y vulnerabilidad neonatal.',
+        abstract: 'Revisión bibliográfica estructurada sobre los mecanismos morfogenéticos y moleculares que gobiernan la maduración de la barrera cutánea durante la vida intrauterina. Se comparan las etapas embrionaria y fetal, la transición funcional del recién nacido a término frente al prematuro y las bases genéticas de las genodermatosis congénitas.',
+        keyPoints: [
+          'Cronología de la maduración cutánea: período embrionario (semanas 3–8), fetal inicial (semanas 9–20) y fetal tardío (semanas 21–40).',
+          'Señalización molecular e interacción epitelio-mesénquima mediada por las vías SHH (Sonic Hedgehog), BMP y EDA/EDAR.',
+          'Adaptación postnatal y diferencias estructurales críticas entre la piel del recién nacido a término y el recién nacido prematuro.',
+          'Correlación clínico-embriológica de alteraciones congénitas: ictiosis congénita, albinismo, displasia ectodérmica hipohidrótica y aplasia cutis congénita.'
+        ]
+      },
+      {
+        id: 'caso-clinico',
+        number: '03',
+        folderLabel: 'CASO CLÍNICO',
+        title: 'Ictiosis Arlequín: Manejo desde el Nacimiento hasta los 3 Años de Edad',
+        authors: [
+          'Franciele Rodrigues Feitosa',
+          'Victor Henrique de Souza',
+          'Yargo de Souza Gadelha'
+        ],
+        date: '09/12/2026',
+        docFormat: 'PDF',
+        docDriveId: '1k_pBenKEgTVMobz35Cgg9ccg9u0fAI3R',
+        slideFormat: 'PDF',
+        slideDriveId: '1tfX1SUJ9Rv5sytY_axaeY9ml88F3x-G0',
+        shortDescription: 'Presentación de caso clínico neonatal asociado a mutaciones en el gen ABCA12, abordaje terapéutico en UCIN con retinoides sistémicos y seguimiento multidisciplinario.',
+        abstract: 'Reporte y análisis clínico de un caso neonatal de Ictiosis Arlequín en paciente de sexo femenino (36 semanas + 6 días de edad gestacional, peso al nacer de 2.665 g, Apgar 8/9), vinculada a variantes patogénicas en el gen transportador lipídico ABCA12. Se describe la evolución clínica desde los cuidados intensivos neonatales hasta los 3 años de edad.',
+        keyPoints: [
+          'Antecedentes perinatales: recién nacida femenina de 36 semanas + 6 días, peso de 2.665 g y puntuación de Apgar 8/9.',
+          'Etiopatogenia molecular asociada a variantes bialélicas del gen ABCA12, responsable del transporte de lípidos en los cuerpos lamelares epidérmicos.',
+          'Fenotipo clínico característico al nacimiento: placas hiperqueratósicas gruesas separadas por fisuras profundas, ectropión severo y eclabio.',
+          'Manejo integral en UCIN con incubadora humidificada, control hidroelectrolítico, profilaxis infecciosa e inicio de acitretina oral a partir del 7.º día de vida.'
+        ]
+      }
+    ];
+
+    // Estado global da aplicação
+    let collections = [];
+    let currentFilter = 'all';
+    let activeCollection = null;
+    let activeWsTab = 'slides';
+    let slideZoom = 100;
+    let qrInstance = null;
+
+    const STORAGE_KEY_IDS = 'upds_embriologia_drive_ids_v1';
+    const STORAGE_KEY_THEME = 'upds_embriologia_theme';
+
+    // Inicialização ao carregar o DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadCollectionsData();
+      renderCollectionsGrid();
+      updateFilterTabsUI();
+      bindEvents();
+    });
+
+    // =========================================================================
+    // TEMA CLARO / ESCURO
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // GERENCIAMENTO DE DADOS E IDs DO GOOGLE DRIVE
+    // =========================================================================
+    function loadCollectionsData() {
+      let savedOverrides = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_IDS);
+        if (raw) savedOverrides = JSON.parse(raw);
+      } catch (e) {
+        console.warn('No se pudo leer la configuración local:', e);
+      }
+
+      collections = DEFAULT_COLLECTIONS.map(item => {
+        const override = savedOverrides[item.id] || {};
+        return {
+          ...item,
+          docDriveId: override.docDriveId || item.docDriveId,
+          slideDriveId: override.slideDriveId || item.slideDriveId
+        };
+      });
+    }
+
+    function getDrivePreviewUrl(fileId) {
+      return `https://drive.google.com/file/d/${encodeURIComponent(fileId.trim())}/preview`;
+    }
+
+    function getDriveViewUrl(fileId) {
+      return `https://drive.google.com/file/d/${encodeURIComponent(fileId.trim())}/view?usp=sharing`;
+    }
+
+    function getDriveDownloadUrl(fileId) {
+      return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId.trim())}`;
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DA VITRINE EDITORIAL (CARDS DAS 3 PASTAS)
+    // =========================================================================
+    function renderCollectionsGrid() {
+      const grid = document.getElementById('collections-grid');
+      const filtered = currentFilter === 'all'
+        ? collections
+        : collections.filter(c => c.id === currentFilter);
+
+      grid.className = filtered.length === 1
+        ? 'grid grid-cols-1 max-w-2xl mx-auto gap-6'
+        : 'grid grid-cols-1 lg:grid-cols-3 gap-6';
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="group bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-200">
+          <div>
+            <!-- Cabeçalho da Pasta -->
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-hairlineLight dark:border-hairlineDark">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark text-[11px] font-semibold text-ink dark:text-white">
+                  ${item.number}
+                </span>
+                <span class="text-[11px] font-semibold tracking-[0.14em] uppercase text-ink dark:text-white">
+                  ${item.folderLabel}
+                </span>
+              </div>
+              <span class="text-xs text-mutedLight dark:text-mutedDark font-medium">
+                ${item.date}
+              </span>
+            </div>
+
+            <!-- Título Editorial -->
+            <h2 class="font-serif text-xl sm:text-[22px] font-normal leading-snug text-ink dark:text-white mt-5">
+              ${item.title}
+            </h2>
+
+            <!-- Resumo Breve -->
+            <p class="mt-3 text-xs sm:text-[13px] text-mutedLight dark:text-mutedDark leading-relaxed">
+              ${item.shortDescription}
+            </p>
+
+            <!-- Autores -->
+            <div class="mt-5 pt-4 border-t border-hairlineLight/70 dark:border-hairlineDark/70">
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-mutedLight dark:text-mutedDark mb-1.5">
+                Autores
+              </span>
+              <p class="text-xs text-ink/90 dark:text-[#E2E4E9] leading-relaxed">
+                ${item.authors.join(' · ')}
+              </p>
+            </div>
+          </div>
+
+          <!-- Ações Diretas: Abrir Slides | Abrir Documento | Síntese -->
+          <div class="mt-6 pt-5 border-t border-hairlineLight dark:border-hairlineDark space-y-2.5">
+            <button
+              type="button"
+              onclick="openWorkspace('${item.id}', 'slides')"
+              class="w-full py-2.5 px-4 rounded-xl text-xs font-medium bg-ink text-white dark:bg-white dark:text-ink hover:opacity-90 transition-opacity flex items-center justify-between"
+            >
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+                <span>Ver Presentación (Slides)</span>
+              </span>
+              <span class="text-[10px] uppercase tracking-wider opacity-75">${item.slideFormat}</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="openWorkspace('${item.id}', 'document')"
+                class="py-2.5 px-3 rounded-xl text-xs font-medium bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span>Informe (${item.docFormat})</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="openWorkspace('${item.id}', 'summary')"
+                class="py-2.5 px-3 rounded-xl text-xs font-medium bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark hover:border-ink/40 dark:hover:border-white/30 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+                <span>Síntesis</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function updateFilterTabsUI() {
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        const isSelected = btn.dataset.filter === currentFilter;
+        if (isSelected) {
+          btn.classList.add('bg-ink', 'text-white', 'dark:bg-white', 'dark:text-ink');
+          btn.classList.remove('text-mutedLight', 'dark:text-mutedDark', 'hover:text-ink', 'dark:hover:text-white');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white', 'dark:bg-white', 'dark:text-ink');
+          btn.classList.add('text-mutedLight', 'dark:text-mutedDark', 'hover:text-ink', 'dark:hover:text-white');
+        }
+      });
+    }
+
+    // =========================================================================
+    // WORKSPACE INTEGRADO (SLIDES + DOCUMENTO + SÍNTESE EXECUTIVA)
+    // =========================================================================
+    function openWorkspace(collectionId, initialTab = 'slides') {
+      const item = collections.find(c => c.id === collectionId);
+      if (!item) return;
+
+      activeCollection = item;
+      slideZoom = 100;
+      applySlideZoom();
+
+      // Preencher metadados do cabeçalho do Workspace
+      document.getElementById('ws-badge').textContent = `COLECCIÓN ${item.number} · ${item.folderLabel}`;
+      document.getElementById('ws-date').textContent = item.date;
+      document.getElementById('ws-title').textContent = item.title;
+      document.getElementById('ws-slides-authors').textContent = `Autores: ${item.authors.join(', ')}`;
+
+      // Preencher metadados da Folha de Documento
+      document.getElementById('doc-format-badge').textContent = item.docFormat;
+      document.getElementById('doc-sheet-title').textContent = item.title;
+      document.getElementById('doc-sheet-authors').textContent = item.authors.join(' · ');
+      document.getElementById('doc-sheet-download').href = getDriveDownloadUrl(item.docDriveId);
+
+      // Preencher Síntese Executiva
+      document.getElementById('sum-category').textContent = `COLECCIÓN ${item.number} · ${item.folderLabel}`;
+      document.getElementById('sum-date').textContent = `Fecha: ${item.date}`;
+      document.getElementById('sum-title').textContent = item.title;
+      document.getElementById('sum-abstract').textContent = item.abstract;
+
+      document.getElementById('sum-authors-list').innerHTML = item.authors.map(author => `
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark text-ink dark:text-white">
+          ${author}
+        </span>
+      `).join('');
+
+      document.getElementById('sum-keypoints').innerHTML = item.keyPoints.map(point => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-white mt-2 shrink-0"></span>
+          <span class="leading-relaxed">${point}</span>
+        </li>
+      `).join('');
+
+      // Resetar iframes e mostrar loaders
+      const slidesLoader = document.getElementById('slides-loader');
+      const docLoader = document.getElementById('doc-loader');
+      const iframeSlides = document.getElementById('iframe-slides');
+      const iframeDoc = document.getElementById('iframe-document');
+
+      slidesLoader.classList.remove('hidden');
+      docLoader.classList.remove('hidden');
+
+      iframeSlides.onload = () => slidesLoader.classList.add('hidden');
+      iframeDoc.onload = () => docLoader.classList.add('hidden');
+
+      iframeSlides.src = getDrivePreviewUrl(item.slideDriveId);
+      iframeDoc.src = getDrivePreviewUrl(item.docDriveId);
+
+      // Abrir modal e bloquear scroll de fundo
+      document.getElementById('workspace-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      switchWorkspaceTab(initialTab);
+    }
+
+    function closeWorkspace() {
+      document.getElementById('workspace-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+
+      // Limpar src dos iframes ao fechar para liberar memória em dispositivos móveis
+      document.getElementById('iframe-slides').src = 'about:blank';
+      document.getElementById('iframe-document').src = 'about:blank';
+      activeCollection = null;
+    }
+
+    function switchWorkspaceTab(tabName) {
+      if (!activeCollection) return;
+      activeWsTab = tabName;
+
+      // Atualizar estilo das abas
+      document.querySelectorAll('.ws-tab').forEach(btn => {
+        const isSelected = btn.dataset.wsTab === tabName;
+        if (isSelected) {
+          btn.classList.add('bg-ink', 'text-white', 'dark:bg-white', 'dark:text-ink');
+          btn.classList.remove('text-mutedLight', 'dark:text-mutedDark', 'hover:text-ink', 'dark:hover:text-white');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white', 'dark:bg-white', 'dark:text-ink');
+          btn.classList.add('text-mutedLight', 'dark:text-mutedDark', 'hover:text-ink', 'dark:hover:text-white');
+        }
+      });
+
+      // Alternar painéis
+      document.getElementById('view-slides').classList.toggle('hidden', tabName !== 'slides');
+      document.getElementById('view-document').classList.toggle('hidden', tabName !== 'document');
+      document.getElementById('view-summary').classList.toggle('hidden', tabName !== 'summary');
+
+      // Atualizar botões superiores de Download e Drive de acordo com o arquivo em foco
+      const currentFileId = tabName === 'document'
+        ? activeCollection.docDriveId
+        : activeCollection.slideDriveId;
+
+      document.getElementById('ws-btn-download').href = getDriveDownloadUrl(currentFileId);
+      document.getElementById('ws-btn-external').href = getDriveViewUrl(currentFileId);
+    }
+
+    function applySlideZoom() {
+      const wrapper = document.getElementById('slides-frame-wrapper');
+      const label = document.getElementById('zoom-level-label');
+      label.textContent = `${slideZoom}%`;
+      wrapper.style.transform = `scale(${slideZoom / 100})`;
+    }
+
+    function toggleStageFullscreen() {
+      const stage = document.getElementById('slides-frame-wrapper');
+      if (!document.fullscreenElement) {
+        if (stage.requestFullscreen) {
+          stage.requestFullscreen().catch(() => {});
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    // =========================================================================
+    // MODAL DE COMPARTILHAMENTO E QR CODE
+    // =========================================================================
+    function openQrModal() {
+      const modal = document.getElementById('qr-modal');
+      const urlInput = document.getElementById('qr-url-input');
+      const currentUrl = window.location.href;
+
+      urlInput.value = currentUrl;
+      generateQrCode(currentUrl);
+
+      modal.classList.remove('hidden');
+    }
+
+    function generateQrCode(text) {
+      const container = document.getElementById('qrcode-canvas');
+      container.innerHTML = '';
+      const validText = text && text.trim().length > 0 ? text.trim() : window.location.href;
+
+      try {
+        qrInstance = new QRCode(container, {
+          text: validText,
+          width: 176,
+          height: 176,
+          colorDark: '#141518',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch (e) {
+        container.innerHTML = '<p class="text-xs text-mutedLight p-4">No se pudo generar el QR.</p>';
+      }
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById('qr-url-input');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copy-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2500);
+      } catch (err) {
+        console.warn('Error al copiar enlace:', err);
+      }
+    }
+
+    // =========================================================================
+    // CONFIGURAÇÃO LOCAL DE IDs DO DRIVE
+    // =========================================================================
+    function openSettingsModal() {
+      const container = document.getElementById('settings-fields-container');
+      container.innerHTML = collections.map(item => `
+        <div class="p-4 rounded-xl bg-alabaster dark:bg-slateDeep border border-hairlineLight dark:border-hairlineDark space-y-3">
+          <div class="text-xs font-semibold text-ink dark:text-white">
+            ${item.number} · ${item.folderLabel}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-mutedLight dark:text-mutedDark mb-1">ID Presentación (Slide)</label>
+              <input
+                type="text"
+                name="slide_${item.id}"
+                value="${item.slideDriveId}"
+                required
+                class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark text-ink dark:text-white font-mono"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] text-mutedLight dark:text-mutedDark mb-1">ID Documento (${item.docFormat})</label>
+              <input
+                type="text"
+                name="doc_${item.id}"
+                value="${item.docDriveId}"
+                required
+                class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-graphite border border-hairlineLight dark:border-hairlineDark text-ink dark:text-white font-mono"
+              />
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      // Tema
+      document.getElementById('btn-toggle-theme').addEventListener('click', toggleTheme);
+
+      // Filtros de Coleções
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          updateFilterTabsUI();
+          renderCollectionsGrid();
+        });
+      });
+
+      // Workspace
+      document.getElementById('btn-close-workspace').addEventListener('click', closeWorkspace);
+      document.querySelectorAll('.ws-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchWorkspaceTab(btn.dataset.wsTab));
+      });
+
+      // Zoom e Fullscreen no palco de Slides
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        if (slideZoom < 120) {
+          slideZoom += 10;
+          applySlideZoom();
+        }
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        if (slideZoom > 80) {
+          slideZoom -= 10;
+          applySlideZoom();
+        }
+      });
+      document.getElementById('btn-fullscreen-stage').addEventListener('click', toggleStageFullscreen);
+
+      // Modal QR Code
+      document.getElementById('btn-open-qr').addEventListener('click', openQrModal);
+      document.getElementById('btn-close-qr').addEventListener('click', () => {
+        document.getElementById('qr-modal').classList.add('hidden');
+      });
+      document.getElementById('qr-url-input').addEventListener('input', (e) => {
+        generateQrCode(e.target.value);
+      });
+      document.getElementById('btn-copy-url').addEventListener('click', copyShareUrl);
+
+      // Modal Configurações
+      document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+      document.getElementById('btn-close-settings').addEventListener('click', () => {
+        document.getElementById('settings-modal').classList.add('hidden');
+      });
+
+      document.getElementById('settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const overrides = {};
+        DEFAULT_COLLECTIONS.forEach(item => {
+          overrides[item.id] = {
+            slideDriveId: (formData.get(`slide_${item.id}`) || '').trim(),
+            docDriveId: (formData.get(`doc_${item.id}`) || '').trim()
+          };
+        });
+        localStorage.setItem(STORAGE_KEY_IDS, JSON.stringify(overrides));
+        loadCollectionsData();
+        renderCollectionsGrid();
+        document.getElementById('settings-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-reset-ids').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY_IDS);
+        loadCollectionsData();
+        renderCollectionsGrid();
+        openSettingsModal();
+      });
+
+      // Fechar modais com tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('qr-modal').classList.contains('hidden')) {
+            document.getElementById('qr-modal').classList.add('hidden');
+          } else if (!document.getElementById('settings-modal').classList.contains('hidden')) {
+            document.getElementById('settings-modal').classList.add('hidden');
+          } else if (!document.getElementById('workspace-modal').classList.contains('hidden')) {
+            closeWorkspace();
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
